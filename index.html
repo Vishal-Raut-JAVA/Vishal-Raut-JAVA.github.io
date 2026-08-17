@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal Raut — Java Backend Developer</title>
+<meta name="description" content="Java Backend Developer building AI-integrated backend systems with Spring Boot, PostgreSQL, and Gemini API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1220;
+    --panel: #121B2E;
+    --panel-2: #17223A;
+    --border: #223252;
+    --accent: #E8A33D;
+    --accent-dim: #8A6427;
+    --text: #E7ECF3;
+    --muted: #8B98AC;
+    --green: #4ADE80;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(10px);
+    background: rgba(11,18,32,0.85);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .brand { font-family: var(--mono); font-weight: 600; font-size: 15px; color: var(--text); }
+  .brand span { color: var(--accent); }
+  .navlinks { display: flex; gap: 28px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .navlinks a { display: inline-block; margin-left: 28px; }
+  .navlinks a:first-child { margin-left: 0; }
+  .navlinks a:hover { color: var(--text); }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .hero { padding: 72px 0 56px; }
+  .terminal {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.r { background: #FF5F57; } .dot.y { background: #FEBC2E; } .dot.g { background: #28C840; }
+  .term-title { margin-left: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .term-body { padding: 28px 28px 32px; font-family: var(--mono); font-size: 14px; }
+  .term-body .line { margin-bottom: 6px; }
+  .prompt { color: var(--green); }
+  .cmd { color: var(--text); }
+  .out-label { color: var(--muted); }
+  .name-line { font-size: 38px; font-weight: 700; font-family: var(--sans); margin: 18px 0 4px; letter-spacing: -0.5px; }
+  .role-line { font-size: 17px; color: var(--accent); font-family: var(--mono); margin-bottom: 14px; }
+  .summary-line { color: var(--muted); font-size: 14.5px; max-width: 560px; font-family: var(--sans); }
+  .status-row { display: flex; gap: 18px; margin-top: 20px; flex-wrap: wrap; }
+  .status-chip {
+    display: flex; align-items: center; gap: 7px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px;
+  }
+  .status-chip .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(74,222,128,0.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,0.5);} 70% { box-shadow: 0 0 0 8px rgba(74,222,128,0);} 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0);} }
+
+  .cta-row { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+  .btn { font-family: var(--mono); font-size: 13px; padding: 10px 18px; border-radius: 6px; border: 1px solid var(--border); transition: all .15s ease; }
+  .btn.primary { background: var(--accent); color: #1a1408; border-color: var(--accent); font-weight: 600; }
+  .btn.primary:hover { background: #f0b355; }
+  .btn.ghost { color: var(--text); }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- SECTION LABELS ---------- */
+  .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+  h2.sec-title { font-size: 26px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.3px; }
+  .sec-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 32px; max-width: 560px; }
+  section { padding: 64px 0; border-top: 1px solid var(--border); }
+
+  /* ---------- ARCHITECTURE DIAGRAM (signature element) ---------- */
+  .arch-diagram {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 36px 28px;
+    margin-top: 8px;
+  }
+  .arch-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .arch-node {
+    flex: 1; min-width: 118px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .arch-node.highlight { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-dim) inset; }
+  .arch-node .n-label { font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .arch-node .n-name { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--text); }
+  .arch-arrow { color: var(--muted); font-family: var(--mono); font-size: 14px; padding: 0 4px; }
+  .arch-caption { text-align: center; font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 18px; }
+
+  /* ---------- PROJECTS ---------- */
+  .project-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 22px;
+  }
+  .proj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+  .proj-name { font-size: 19px; font-weight: 700; }
+  .proj-link { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+  .proj-desc { color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tag { font-family: var(--mono); font-size: 11.5px; color: var(--text); background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px; padding: 4px 9px; }
+  .feature-list { list-style: none; }
+  .feature-list li { position: relative; padding-left: 20px; font-size: 14px; color: var(--text); margin-bottom: 8px; }
+  .feature-list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 8px; }
+  .skill-block { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+  .skill-block .sk-title { font-family: var(--mono); font-size: 11.5px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .skill-block .sk-items { font-size: 13.5px; color: var(--text); }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-item { display: flex; gap: 24px; padding-bottom: 24px; }
+  .exp-item:last-child { padding-bottom: 0; }
+  .exp-time { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 130px; padding-top: 2px; }
+  .exp-body .exp-role { font-weight: 700; font-size: 15.5px; }
+  .exp-body .exp-org { color: var(--accent); font-size: 13.5px; margin-bottom: 6px; }
+  .exp-body p { color: var(--muted); font-size: 13.5px; }
+
+  /* ---------- FOOTER ---------- */
+  footer { padding: 56px 0 64px; text-align: center; }
+  footer .foot-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+  footer .foot-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .foot-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .foot-meta { margin-top: 40px; font-family: var(--mono); font-size: 11.5px; color: #4B5875; }
+
+  @media (max-width: 640px) {
+    .navlinks { display: none; }
+    .name-line { font-size: 28px; }
+    .arch-row { flex-direction: column; }
+    .arch-arrow { transform: rotate(90deg); padding: 4px 0; }
+    .exp-item { flex-direction: column; gap: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-chip .pulse { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">vishal<span>@</span>raut</div>
+    <div class="navlinks">
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="term-title">whoami — vishal-raut</div>
+      </div>
+      <div class="term-body">
+        <div class="line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+        <div class="name-line">Vishal Raut</div>
+        <div class="role-line">Java Backend Developer · AI-Integrated Systems</div>
+        <div class="summary-line">
+          4+ years building RESTful APIs and microservices at Infosys. Recently shipped two
+          production-style backend services that integrate Google's Gemini API — designed,
+          debugged, containerized, and deployed end to end.
+        </div>
+        <div class="status-row">
+          <div class="status-chip"><span class="pulse"></span> 2 services live on GitHub</div>
+          <div class="status-chip">Java · Spring Boot · PostgreSQL</div>
+          <div class="status-chip">Docker containerized</div>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="#projects">View projects →</a>
+          <a class="btn ghost" href="https://github.com/Vishal-Raut-JAVA" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn ghost" href="https://linkedin.com/in/vishal-raut-64170221a" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="architecture">
+  <div class="wrap">
+    <div class="eyebrow">// how the AI projects are built</div>
+    <h2 class="sec-title">One request, four layers</h2>
+    <p class="sec-sub">Both AI services below follow the same real architecture — not a black-box API call, a full request lifecycle.</p>
+    <div class="arch-diagram">
+      <div class="arch-row">
+        <div class="arch-node"><div class="n-label">01 client</div><div class="n-name">curl / Postman</div></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node"><div class="n-label">02 controller</div><div class="n-name">REST endpoint</div></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node"><div class="n-label">03 service</div><div class="n-name">Business logic</div></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node highlight"><div class="n-label">04 gemini api</div><div class="n-name">AI generation</div></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node"><div class="n-label">05 postgresql</div><div class="n-name">Persisted result</div></div>
+      </div>
+      <div class="arch-caption">Client → Controller → Service → Gemini API → PostgreSQL — verified end-to-end on both projects</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">// projects</div>
+    <h2 class="sec-title">Built, debugged, shipped</h2>
+    <p class="sec-sub">Two backend services, each solving a real developer workflow problem with AI.</p>
+
+    <div class="project-card">
+      <div class="proj-head">
+        <div class="proj-name">AI Debug Assistant</div>
+        <a class="proj-link" href="https://github.com/Vishal-Raut-JAVA/ai-debug-assistant" target="_blank" rel="noopener">github.com/.../ai-debug-assistant ↗</a>
+      </div>
+      <p class="proj-desc">Paste a Java stack trace, get back an AI-generated root cause and fix — with every analysis saved for future search.</p>
+      <div class="tag-row">
+        <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Gemini API</span>
+        <span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">JUnit</span>
+      </div>
+      <ul class="feature-list">
+        <li>Structured prompt design so Gemini's response parses reliably into type / explanation / fix</li>
+        <li>Full exception history persisted and searchable via JPA + PostgreSQL</li>
+        <li>Multi-container Docker Compose setup — one command to run app + database</li>
+        <li>Debugged a live Gemini model deprecation mid-build by querying Google's ListModels API directly</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-head">
+        <div class="proj-name">AI Unit Test Generator</div>
+        <a class="proj-link" href="https://github.com/Vishal-Raut-JAVA/ai-unit-test-generator" target="_blank" rel="noopener">github.com/.../ai-unit-test-generator ↗</a>
+      </div>
+      <p class="proj-desc">Paste a Java method, get back a complete JUnit 5 + Mockito test class covering happy path, edge cases, and exceptions.</p>
+      <div class="tag-row">
+        <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Gemini API</span>
+        <span class="tag">JUnit 5</span><span class="tag">Mockito</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+      </div>
+      <ul class="feature-list">
+        <li>Deduplication layer checks PostgreSQL by method signature before calling the AI — avoids redundant API calls</li>
+        <li>Verified generated tests include boundary cases and parameterized tests, not just the obvious path</li>
+        <li>Same layered architecture as the Debug Assistant, run on separate ports so both services coexist</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">// stack</div>
+    <h2 class="sec-title">Technical skills</h2>
+    <div class="skills-grid">
+      <div class="skill-block"><div class="sk-title">Languages</div><div class="sk-items">Java, Python, SQL</div></div>
+      <div class="skill-block"><div class="sk-title">AI & Integration</div><div class="sk-items">Gemini API, LLM Integration, Prompt Engineering</div></div>
+      <div class="skill-block"><div class="sk-title">Frameworks</div><div class="sk-items">Spring Boot, Spring MVC, Spring Security, Hibernate, JPA</div></div>
+      <div class="skill-block"><div class="sk-title">Databases</div><div class="sk-items">PostgreSQL, Oracle, MySQL</div></div>
+      <div class="skill-block"><div class="sk-title">Messaging</div><div class="sk-items">Apache Kafka — Topics, Connectors, Consumer Groups</div></div>
+      <div class="skill-block"><div class="sk-title">Cloud & DevOps</div><div class="sk-items">AWS (EC2, S3), Docker, Git, Jenkins, Maven</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">// experience</div>
+    <h2 class="sec-title">Where I've worked</h2>
+    <div class="exp-item">
+      <div class="exp-time">Oct 2023 — Jul 2026</div>
+      <div class="exp-body">
+        <div class="exp-role">Java Backend Developer</div>
+        <div class="exp-org">Infosys, Pune</div>
+        <p>Built and maintained RESTful APIs and Kafka-based event pipelines for the Income Tax Department's enterprise client portal.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-time">Apr 2022 — Oct 2023</div>
+      <div class="exp-body">
+        <div class="exp-role">Java Application Support Engineer</div>
+        <div class="exp-org">Infosys, Pune</div>
+        <p>Monitored enterprise Java applications, resolved production incidents, and built the foundation for the move into backend development.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="text-align:center;">// get in touch</div>
+    <div class="foot-title">Let's talk backend systems.</div>
+    <div class="foot-sub">Open to Java / backend / AI-integrated engineering roles.</div>
+    <div class="foot-links">
+      <a class="btn primary" href="mailto:vishalraut4854@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://linkedin.com/in/vishal-raut-64170221a" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://github.com/Vishal-Raut-JAVA" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="foot-meta">Pune, Maharashtra · Built with Spring Boot in mind, styled like the terminal I live in.</div>
+  </div>
+</footer>
+
+</body>
+</html>
